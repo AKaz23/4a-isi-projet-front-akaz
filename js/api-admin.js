@@ -59,3 +59,16 @@ async function creerMenu(menu) {
     message: "Menu créé"
   };
 }
+
+async function desactiverMenu(id) {
+  for (const menu of menusFictifs) {
+    if (menu.id === id) {
+      menu.is_active = false;
+    }
+  }
+
+  return {
+    id: id,
+    is_active: false
+  };
+}

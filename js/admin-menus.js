@@ -6,6 +6,15 @@ function afficherLigneMenu(menu) {
   tpl.querySelector(".prix").innerText = formaterPrix(menu.price_cents);
   tpl.querySelector(".actif").innerText = formaterOuiNon(menu.is_active);
 
+  const boutonDesactiver = tpl.querySelector(".bouton-desactiver");
+  if (menu.is_active) {
+    boutonDesactiver.addEventListener("click", function () {
+      envoyerDesactivationMenu(menu);
+    });
+  } else {
+    boutonDesactiver.hidden = true;
+  }
+
   document.getElementById("lignes-menus").appendChild(tpl);
 }
 
@@ -32,6 +41,18 @@ async function envoyerCreationMenu(evenement) {
   document.getElementById("message").innerText = reponse.message + " (id " + reponse.id + ")";
 
   document.getElementById("formulaire-creation-menu").reset();
+  chargerMenus();
+}
+
+async function envoyerDesactivationMenu(menu) {
+  const confirmation = confirm("Désactiver le menu « " + menu.name + " » ?");
+  if (!confirmation) {
+    return;
+  }
+
+  const reponse = await desactiverMenu(menu.id);
+  document.getElementById("message").innerText = "Menu désactivé (id " + reponse.id + ")";
+
   chargerMenus();
 }
 
