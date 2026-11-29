@@ -13,6 +13,15 @@ function afficherLigneProduit(produit) {
     ouvrirModification(produit);
   });
 
+  const boutonDesactiver = tpl.querySelector(".bouton-desactiver");
+  if (produit.is_active) {
+    boutonDesactiver.addEventListener("click", function () {
+      envoyerDesactivationProduit(produit);
+    });
+  } else {
+    boutonDesactiver.hidden = true;
+  }
+
   document.getElementById("lignes-produits").appendChild(tpl);
 }
 
@@ -72,6 +81,18 @@ async function envoyerModificationProduit(evenement) {
   document.getElementById("message").innerText = reponse.message + " (id " + reponse.id + ")";
 
   document.getElementById("zone-modification").hidden = true;
+  chargerProduits();
+}
+
+async function envoyerDesactivationProduit(produit) {
+  const confirmation = confirm("Désactiver le produit « " + produit.name + " » ?");
+  if (!confirmation) {
+    return;
+  }
+
+  const reponse = await desactiverProduit(produit.id);
+  document.getElementById("message").innerText = "Produit désactivé (id " + reponse.id + ")";
+
   chargerProduits();
 }
 

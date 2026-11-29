@@ -28,3 +28,16 @@ async function modifierProduit(id, modifications) {
     message: "Produit modifié"
   };
 }
+
+async function desactiverProduit(id) {
+  for (const produit of produitsFictifs) {
+    if (produit.id === id) {
+      produit.is_active = false;
+    }
+  }
+
+  return {
+    id: id,
+    is_active: false
+  };
+}
