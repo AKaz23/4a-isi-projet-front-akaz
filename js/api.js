@@ -142,12 +142,20 @@ async function getFermetures() {
 }
 
 async function inscrire(nomUtilisateur) {
-  return {
-    id: 10,
-    username: nomUtilisateur,
-    generated_password: "aB9x#kL2pQ",
-    role: "user"
-  };
+  if (!UTILISER_LE_BACK) {
+    return {
+      id: 10,
+      username: nomUtilisateur,
+      generated_password: "aB9x#kL2pQ",
+      role: "user"
+    };
+  }
+  const reponse = await fetch(ADRESSE_API + "/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: nomUtilisateur })
+  });
+  return await reponse.json();
 }
 
 async function connecter(nomUtilisateur, motDePasse) {

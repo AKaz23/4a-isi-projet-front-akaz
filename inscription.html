@@ -27,9 +27,10 @@
     <h2>Créer un compte</h2>
     <form id="formulaire-inscription">
       <label for="nom-utilisateur">Nom d'utilisateur</label>
-      <input type="text" id="nom-utilisateur" required>
+      <input type="text" id="nom-utilisateur" required minlength="3">
       <button type="submit">Créer mon compte</button>
     </form>
+    <p id="message" class="erreur"></p>
 
     <div id="resultat" class="carte" hidden>
       <p>Compte créé pour <strong id="nom-cree"></strong></p>
