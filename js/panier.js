@@ -58,11 +58,37 @@ function afficherPanier() {
 const champDate = document.getElementById("date-retrait");
 champDate.min = dateDuJour();
 
-function envoyerReservation(evenement) {
+function afficherMessage(texte, erreur) {
+  const message = document.getElementById("message-reservation");
+  message.innerText = texte;
+  if (erreur) {
+    message.classList.add("erreur");
+  } else {
+    message.classList.remove("erreur");
+  }
+}
+
+async function estFerme(date) {
+  const fermetures = await getFermetures();
+  for (const fermeture of fermetures) {
+    if (fermeture.closed_date === date) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function envoyerReservation(evenement) {
   evenement.preventDefault();
 
   const date = champDate.value;
-  document.getElementById("message-reservation").innerText = "Retrait prévu le " + nomDuJour(date) + " " + formaterDate(date);
+
+  if (await estFerme(date)) {
+    afficherMessage("Nous sommes fermés le " + formaterDate(date) + ".", true);
+    return;
+  }
+
+  afficherMessage("Retrait prévu le " + nomDuJour(date) + " " + formaterDate(date), false);
 }
 
 document.getElementById("formulaire-reservation").addEventListener("submit", envoyerReservation);
