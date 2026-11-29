@@ -117,6 +117,15 @@ async function getMenus() {
   return menusFictifs;
 }
 
+const fermeturesFictives = [
+  { closed_date: "2026-12-25", reason: "Noël" },
+  { closed_date: "2027-01-01", reason: "Jour de l'an" }
+];
+
+async function getFermetures() {
+  return fermeturesFictives;
+}
+
 async function inscrire(nomUtilisateur) {
   return {
     id: 10,
