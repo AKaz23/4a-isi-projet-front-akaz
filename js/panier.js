@@ -5,12 +5,34 @@ if (!getUtilisateur()) {
 function afficherPanier() {
   const panier = getPanier();
   const liste = document.getElementById("liste-panier");
+  liste.innerText = "";
   let total = 0;
 
   for (const article of panier) {
     const prixArticle = article.price_cents * article.quantity;
     const ligne = document.createElement("li");
     ligne.innerText = article.quantity + " x " + article.name + " : " + formaterPrix(prixArticle);
+
+    const boutonMoins = document.createElement("button");
+    boutonMoins.innerText = "-";
+    boutonMoins.addEventListener("click", function () {
+      if (article.quantity > 1) {
+        article.quantity = article.quantity - 1;
+        enregistrerPanier(panier);
+        afficherPanier();
+      }
+    });
+    ligne.appendChild(boutonMoins);
+
+    const boutonPlus = document.createElement("button");
+    boutonPlus.innerText = "+";
+    boutonPlus.addEventListener("click", function () {
+      article.quantity = article.quantity + 1;
+      enregistrerPanier(panier);
+      afficherPanier();
+    });
+    ligne.appendChild(boutonPlus);
+
     liste.appendChild(ligne);
     total = total + prixArticle;
   }
