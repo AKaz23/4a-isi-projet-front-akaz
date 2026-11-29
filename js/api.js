@@ -131,7 +131,7 @@ async function connecter(nomUtilisateur, motDePasse) {
     id: 10,
     username: nomUtilisateur,
     role: "user",
-    is_blocked: false
+    is_blocked: nomUtilisateur === "bloque"
   };
 }
 

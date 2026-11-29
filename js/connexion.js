@@ -5,6 +5,11 @@ async function envoyerConnexion(evenement) {
   const motDePasse = document.getElementById("mot-de-passe").value;
   const utilisateur = await connecter(nomUtilisateur, motDePasse);
 
+  if (utilisateur.is_blocked) {
+    document.getElementById("message").innerText = "Votre compte est bloqué.";
+    return;
+  }
+
   localStorage.setItem("utilisateur", JSON.stringify(utilisateur));
   window.location.href = "index.html";
 }
