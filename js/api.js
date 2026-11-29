@@ -134,3 +134,9 @@ async function connecter(nomUtilisateur, motDePasse) {
     is_blocked: false
   };
 }
+
+async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
+  return {
+    message: "Mot de passe mis à jour"
+  };
+}

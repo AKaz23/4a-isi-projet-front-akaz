@@ -10,6 +10,7 @@ function afficherUtilisateur() {
   const utilisateur = getUtilisateur();
   if (utilisateur) {
     document.getElementById("utilisateur-connecte").innerText = "Connecté : " + utilisateur.username;
+    document.getElementById("lien-mot-de-passe").hidden = false;
     document.getElementById("lien-deconnexion").hidden = false;
     document.getElementById("lien-inscription").hidden = true;
     document.getElementById("lien-connexion").hidden = true;
