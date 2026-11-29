@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pol-eat-heck - Gestion des réservations</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header>
+    <h1>Pol-eat-heck</h1>
+    <nav>
+      <a href="index.html">Produits</a>
+      <a href="menus.html">Menus</a>
+      <a href="inscription.html" id="lien-inscription">Inscription</a>
+      <a href="connexion.html" id="lien-connexion">Connexion</a>
+      <span id="utilisateur-connecte"></span>
+      <a href="panier.html" id="lien-panier" hidden>Panier</a>
+      <a href="reservations.html" id="lien-reservations" hidden>Mes réservations</a>
+      <a href="admin.html" id="lien-admin" hidden>Admin</a>
+      <a href="mot-de-passe.html" id="lien-mot-de-passe" hidden>Mot de passe</a>
+      <a href="index.html" id="lien-deconnexion" hidden>Déconnexion</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Gestion des réservations</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Client</th>
+          <th>Retrait</th>
+          <th>Articles</th>
+          <th>Total</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody id="lignes-reservations"></tbody>
+    </table>
+  </main>
+
+  <template id="tpl-ligne-reservation">
+    <tr>
+      <td class="numero"></td>
+      <td class="client"></td>
+      <td class="date"></td>
+      <td class="articles"></td>
+      <td class="total"></td>
+      <td class="statut"></td>
+    </tr>
+  </template>
+
+  <script src="js/api.js"></script>
+  <script src="js/api-admin.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/admin-reservations.js"></script>
+</body>
+</html>
