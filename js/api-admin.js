@@ -97,3 +97,27 @@ async function supprimerFermeture(date) {
     message: "Jour de fermeture supprimé"
   };
 }
+
+const utilisateursFictifs = [
+  { id: 1, username: "admin", role: "admin", is_blocked: false },
+  { id: 2, username: "marie", role: "user", is_blocked: false },
+  { id: 3, username: "lucas", role: "user", is_blocked: false },
+  { id: 4, username: "bloque", role: "user", is_blocked: true }
+];
+
+async function getUtilisateurs() {
+  return utilisateursFictifs;
+}
+
+async function bloquerUtilisateur(id) {
+  for (const utilisateur of utilisateursFictifs) {
+    if (utilisateur.id === id) {
+      utilisateur.is_blocked = true;
+    }
+  }
+
+  return {
+    id: id,
+    is_blocked: true
+  };
+}
