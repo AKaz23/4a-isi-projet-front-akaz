@@ -119,7 +119,20 @@ async function envoyerReservation(evenement) {
     return;
   }
 
-  afficherMessage("Retrait prévu le " + nomDuJour(date) + " " + formaterDate(date), false);
+  const articlesAReserver = [];
+  for (const article of getPanier()) {
+    articlesAReserver.push({
+      product_id: article.product_id,
+      menu_id: article.menu_id,
+      quantity: article.quantity
+    });
+  }
+
+  const reservation = await reserver(date, articlesAReserver);
+
+  enregistrerPanier([]);
+  afficherPanier();
+  afficherMessage("Réservation n°" + reservation.id + " enregistrée pour le " + nomDuJour(date) + " " + formaterDate(date) + ". Paiement sur place au retrait.", false);
 }
 
 document.getElementById("formulaire-reservation").addEventListener("submit", envoyerReservation);

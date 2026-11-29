@@ -145,12 +145,24 @@ async function connecter(nomUtilisateur, motDePasse) {
     id: 10,
     username: nomUtilisateur,
     role: role,
-    is_blocked: nomUtilisateur === "bloque"
+    is_blocked: nomUtilisateur === "bloque",
+    token: "jeton-fictif"
   };
 }
 
 async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
   return {
     message: "Mot de passe mis à jour"
+  };
+}
+
+async function reserver(dateRetrait, articles) {
+  return {
+    id: 1,
+    user_id: 10,
+    pickup_date: dateRetrait,
+    status: "en_attente",
+    created_at: new Date().toISOString(),
+    items: articles
   };
 }
