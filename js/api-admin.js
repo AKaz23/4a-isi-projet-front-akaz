@@ -41,3 +41,21 @@ async function desactiverProduit(id) {
     is_active: false
   };
 }
+
+async function creerMenu(menu) {
+  const nouveauMenu = {
+    id: menusFictifs.length + 1,
+    name: menu.name,
+    description: menu.description,
+    price_cents: menu.price_cents,
+    is_active: true,
+    products: [],
+    availability: []
+  };
+  menusFictifs.push(nouveauMenu);
+
+  return {
+    id: nouveauMenu.id,
+    message: "Menu créé"
+  };
+}
