@@ -23,7 +23,8 @@ main {
   padding: 20px;
 }
 
-#liste-produits {
+#liste-produits,
+#liste-menus {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;

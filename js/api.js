@@ -49,3 +49,31 @@ const produitsFictifs = [
 async function getProduits() {
   return produitsFictifs;
 }
+
+const menusFictifs = [
+  {
+    id: 1,
+    name: "Menu midi",
+    description: "Formule complète du midi",
+    price_cents: 450,
+    is_active: true
+  },
+  {
+    id: 2,
+    name: "Menu léger",
+    description: "Formule légère et fraîche",
+    price_cents: 600,
+    is_active: true
+  },
+  {
+    id: 3,
+    name: "Ancien menu",
+    description: "Plus proposé",
+    price_cents: 500,
+    is_active: false
+  }
+];
+
+async function getMenus() {
+  return menusFictifs;
+}
