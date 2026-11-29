@@ -121,7 +121,11 @@ const menusFictifs = [
 ];
 
 async function getMenus() {
-  return menusFictifs;
+  if (!UTILISER_LE_BACK) {
+    return menusFictifs;
+  }
+  const reponse = await fetch(ADRESSE_API + "/menus");
+  return await reponse.json();
 }
 
 const fermeturesFictives = [
