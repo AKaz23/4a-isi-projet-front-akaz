@@ -70,6 +70,9 @@ function afficherMessage(texte, erreur) {
 
 async function estFerme(date) {
   const fermetures = await getFermetures();
+  if (fermetures.detail) {
+    return false;
+  }
   for (const fermeture of fermetures) {
     if (fermeture.closed_date === date) {
       return true;
@@ -93,6 +96,9 @@ function menuDisponible(menu, date) {
 
 async function trouverMenuIndisponible(date) {
   const menus = await getMenus();
+  if (menus.detail) {
+    return null;
+  }
   for (const article of getPanier()) {
     for (const menu of menus) {
       if (menu.id === article.menu_id && !menuDisponible(menu, date)) {

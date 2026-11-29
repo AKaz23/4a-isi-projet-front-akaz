@@ -41,6 +41,11 @@ function afficherMenu(menu) {
 
 async function chargerMenus() {
   const menus = await getMenus();
+
+  if (menus.detail) {
+    document.getElementById("message").innerText = menus.detail;
+    return;
+  }
   for (const menu of menus) {
     if (menu.is_active) {
       afficherMenu(menu);

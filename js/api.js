@@ -8,6 +8,15 @@ function enTetesConnecte() {
   };
 }
 
+async function appelerApi(chemin, options) {
+  try {
+    const reponse = await fetch(ADRESSE_API + chemin, options);
+    return await reponse.json();
+  } catch (erreur) {
+    return { detail: "Le serveur ne répond pas. Réessayez plus tard." };
+  }
+}
+
 const produitsFictifs = [
   {
     id: 1,
@@ -60,8 +69,7 @@ async function getProduits() {
   if (!UTILISER_LE_BACK) {
     return produitsFictifs;
   }
-  const reponse = await fetch(ADRESSE_API + "/products");
-  return await reponse.json();
+  return await appelerApi("/products");
 }
 
 const menusFictifs = [
@@ -131,8 +139,7 @@ async function getMenus() {
   if (!UTILISER_LE_BACK) {
     return menusFictifs;
   }
-  const reponse = await fetch(ADRESSE_API + "/menus");
-  return await reponse.json();
+  return await appelerApi("/menus");
 }
 
 const fermeturesFictives = [
@@ -144,8 +151,7 @@ async function getFermetures() {
   if (!UTILISER_LE_BACK) {
     return fermeturesFictives;
   }
-  const reponse = await fetch(ADRESSE_API + "/closures");
-  return await reponse.json();
+  return await appelerApi("/closures");
 }
 
 async function inscrire(nomUtilisateur) {
@@ -157,12 +163,11 @@ async function inscrire(nomUtilisateur) {
       role: "user"
     };
   }
-  const reponse = await fetch(ADRESSE_API + "/register", {
+  return await appelerApi("/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username: nomUtilisateur })
   });
-  return await reponse.json();
 }
 
 async function connecter(nomUtilisateur, motDePasse) {
@@ -180,12 +185,11 @@ async function connecter(nomUtilisateur, motDePasse) {
       token: "jeton-fictif"
     };
   }
-  const reponse = await fetch(ADRESSE_API + "/login", {
+  return await appelerApi("/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username: nomUtilisateur, password: motDePasse })
   });
-  return await reponse.json();
 }
 
 async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
@@ -194,12 +198,11 @@ async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
       message: "Mot de passe mis à jour"
     };
   }
-  const reponse = await fetch(ADRESSE_API + "/users/password", {
+  return await appelerApi("/users/password", {
     method: "PATCH",
     headers: enTetesConnecte(),
     body: JSON.stringify({ old_password: ancienMotDePasse, new_password: nouveauMotDePasse })
   });
-  return await reponse.json();
 }
 
 async function reserver(dateRetrait, articles) {
@@ -213,12 +216,11 @@ async function reserver(dateRetrait, articles) {
       items: articles
     };
   }
-  const reponse = await fetch(ADRESSE_API + "/reservations", {
+  return await appelerApi("/reservations", {
     method: "POST",
     headers: enTetesConnecte(),
     body: JSON.stringify({ pickup_date: dateRetrait, items: articles })
   });
-  return await reponse.json();
 }
 
 const reservationsFictives = [
@@ -256,8 +258,7 @@ async function getReservations() {
   if (!UTILISER_LE_BACK) {
     return reservationsFictives;
   }
-  const reponse = await fetch(ADRESSE_API + "/reservations", {
+  return await appelerApi("/reservations", {
     headers: enTetesConnecte()
   });
-  return await reponse.json();
 }
