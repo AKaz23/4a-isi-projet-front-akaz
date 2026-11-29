@@ -14,6 +14,10 @@ function afficherUtilisateur() {
     document.getElementById("lien-deconnexion").hidden = false;
     document.getElementById("lien-inscription").hidden = true;
     document.getElementById("lien-connexion").hidden = true;
+
+    if (utilisateur.role === "admin") {
+      document.getElementById("lien-admin").hidden = false;
+    }
   }
 }
 
