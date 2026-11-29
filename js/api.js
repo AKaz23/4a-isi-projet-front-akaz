@@ -116,3 +116,12 @@ const menusFictifs = [
 async function getMenus() {
   return menusFictifs;
 }
+
+async function inscrire(nomUtilisateur) {
+  return {
+    id: 10,
+    username: nomUtilisateur,
+    generated_password: "aB9x#kL2pQ",
+    role: "user"
+  };
+}
