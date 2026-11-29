@@ -1,3 +1,7 @@
+if (window.location.search === "?session=expiree") {
+  document.getElementById("message").innerText = "Votre session a expiré, reconnectez-vous.";
+}
+
 async function envoyerConnexion(evenement) {
   evenement.preventDefault();
 

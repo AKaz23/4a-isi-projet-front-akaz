@@ -11,6 +11,10 @@ function enTetesConnecte() {
 async function appelerApi(chemin, options) {
   try {
     const reponse = await fetch(ADRESSE_API + chemin, options);
+    if (reponse.status === 401 && getUtilisateur()) {
+      localStorage.removeItem("utilisateur");
+      window.location.href = "connexion.html?session=expiree";
+    }
     return await reponse.json();
   } catch (erreur) {
     return { detail: "Le serveur ne répond pas. Réessayez plus tard." };
