@@ -1,0 +1,40 @@
+function afficherLigneUtilisateur(utilisateur) {
+  const tpl = document.importNode(document.getElementById("tpl-ligne-utilisateur").content, true);
+
+  tpl.querySelector(".nom-utilisateur").innerText = utilisateur.username;
+  tpl.querySelector(".role").innerText = utilisateur.role;
+  tpl.querySelector(".bloque").innerText = formaterOuiNon(utilisateur.is_blocked);
+
+  const boutonBloquer = tpl.querySelector(".bouton-bloquer");
+  if (utilisateur.role === "user" && !utilisateur.is_blocked) {
+    boutonBloquer.addEventListener("click", function () {
+      envoyerBlocageUtilisateur(utilisateur);
+    });
+  } else {
+    boutonBloquer.hidden = true;
+  }
+
+  document.getElementById("lignes-utilisateurs").appendChild(tpl);
+}
+
+async function chargerUtilisateurs() {
+  const utilisateurs = await getUtilisateurs();
+  document.getElementById("lignes-utilisateurs").innerText = "";
+  for (const utilisateur of utilisateurs) {
+    afficherLigneUtilisateur(utilisateur);
+  }
+}
+
+async function envoyerBlocageUtilisateur(utilisateur) {
+  const confirmation = confirm("Bloquer le compte « " + utilisateur.username + " » ?");
+  if (!confirmation) {
+    return;
+  }
+
+  const reponse = await bloquerUtilisateur(utilisateur.id);
+  document.getElementById("message").innerText = "Utilisateur bloqué (id " + reponse.id + ")";
+
+  chargerUtilisateurs();
+}
+
+chargerUtilisateurs();

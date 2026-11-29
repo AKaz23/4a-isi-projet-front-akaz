@@ -1,0 +1,44 @@
+function afficherLigneFermeture(fermeture) {
+  const tpl = document.importNode(document.getElementById("tpl-ligne-fermeture").content, true);
+
+  tpl.querySelector(".date").innerText = formaterDate(fermeture.closed_date);
+  tpl.querySelector(".raison").innerText = fermeture.reason;
+
+  tpl.querySelector(".bouton-supprimer").addEventListener("click", function () {
+    envoyerSuppressionFermeture(fermeture.closed_date);
+  });
+
+  document.getElementById("lignes-fermetures").appendChild(tpl);
+}
+
+async function chargerFermetures() {
+  const fermetures = await getFermetures();
+  document.getElementById("lignes-fermetures").innerText = "";
+  for (const fermeture of fermetures) {
+    afficherLigneFermeture(fermeture);
+  }
+}
+
+async function envoyerAjoutFermeture(evenement) {
+  evenement.preventDefault();
+
+  const date = document.getElementById("date-fermeture").value;
+  const raison = document.getElementById("raison-fermeture").value;
+
+  const reponse = await ajouterFermeture(date, raison);
+  document.getElementById("message").innerText = reponse.message + " (" + formaterDate(reponse.closed_date) + ")";
+
+  document.getElementById("formulaire-ajout-fermeture").reset();
+  chargerFermetures();
+}
+
+async function envoyerSuppressionFermeture(date) {
+  const reponse = await supprimerFermeture(date);
+  document.getElementById("message").innerText = reponse.message + " (" + formaterDate(reponse.closed_date) + ")";
+
+  chargerFermetures();
+}
+
+document.getElementById("formulaire-ajout-fermeture").addEventListener("submit", envoyerAjoutFermeture);
+
+chargerFermetures();
