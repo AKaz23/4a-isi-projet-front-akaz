@@ -159,18 +159,26 @@ async function inscrire(nomUtilisateur) {
 }
 
 async function connecter(nomUtilisateur, motDePasse) {
-  let role = "user";
-  if (nomUtilisateur === "admin") {
-    role = "admin";
-  }
+  if (!UTILISER_LE_BACK) {
+    let role = "user";
+    if (nomUtilisateur === "admin") {
+      role = "admin";
+    }
 
-  return {
-    id: 10,
-    username: nomUtilisateur,
-    role: role,
-    is_blocked: nomUtilisateur === "bloque",
-    token: "jeton-fictif"
-  };
+    return {
+      id: 10,
+      username: nomUtilisateur,
+      role: role,
+      is_blocked: nomUtilisateur === "bloque",
+      token: "jeton-fictif"
+    };
+  }
+  const reponse = await fetch(ADRESSE_API + "/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: nomUtilisateur, password: motDePasse })
+  });
+  return await reponse.json();
 }
 
 async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
