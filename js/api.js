@@ -1,3 +1,6 @@
+const ADRESSE_API = "http://127.0.0.1:8000/api";
+const UTILISER_LE_BACK = true;
+
 const produitsFictifs = [
   {
     id: 1,
@@ -47,7 +50,11 @@ const produitsFictifs = [
 ];
 
 async function getProduits() {
-  return produitsFictifs;
+  if (!UTILISER_LE_BACK) {
+    return produitsFictifs;
+  }
+  const reponse = await fetch(ADRESSE_API + "/products");
+  return await reponse.json();
 }
 
 const menusFictifs = [
