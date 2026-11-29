@@ -9,6 +9,16 @@ function afficherReservation(reservation) {
   tpl.querySelector(".date").innerText = "Retrait le " + nomDuJour(reservation.pickup_date) + " " + formaterDate(reservation.pickup_date);
   tpl.querySelector(".statut").innerText = "Statut : " + libelleStatut(reservation.status);
 
+  const articles = tpl.querySelector(".articles");
+  let total = 0;
+  for (const article of reservation.items) {
+    const ligne = document.createElement("li");
+    ligne.innerText = article.quantity + " x " + article.item_name_snapshot;
+    articles.appendChild(ligne);
+    total = total + article.unit_price_cents * article.quantity;
+  }
+  tpl.querySelector(".total").innerText = "Total : " + formaterPrix(total);
+
   document.getElementById("liste-reservations").appendChild(tpl);
 }
 
