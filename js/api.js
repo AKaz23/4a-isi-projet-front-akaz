@@ -125,3 +125,12 @@ async function inscrire(nomUtilisateur) {
     role: "user"
   };
 }
+
+async function connecter(nomUtilisateur, motDePasse) {
+  return {
+    id: 10,
+    username: nomUtilisateur,
+    role: "user",
+    is_blocked: false
+  };
+}
