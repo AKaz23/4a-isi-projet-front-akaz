@@ -55,6 +55,10 @@ main {
   color: red;
 }
 
+#total {
+  font-weight: bold;
+}
+
 form {
   display: flex;
   flex-direction: column;
