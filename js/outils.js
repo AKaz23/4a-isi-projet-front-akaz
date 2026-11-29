@@ -23,6 +23,18 @@ function formaterDate(date) {
   return morceaux[2] + "/" + morceaux[1] + "/" + morceaux[0];
 }
 
+function formaterDisponibilites(disponibilites) {
+  const textes = [];
+  for (const disponibilite of disponibilites) {
+    if (disponibilite.start_date) {
+      textes.push("du " + formaterDate(disponibilite.start_date) + " au " + formaterDate(disponibilite.end_date));
+    } else {
+      textes.push(nomsJours[disponibilite.weekday]);
+    }
+  }
+  return textes.join(", ");
+}
+
 function dateDuJour() {
   const aujourdhui = new Date();
   const annee = aujourdhui.getFullYear();

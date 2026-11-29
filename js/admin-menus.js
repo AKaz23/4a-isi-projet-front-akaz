@@ -11,6 +11,7 @@ function afficherLigneMenu(menu) {
     textes.push(produit.quantity + " x " + produit.name);
   }
   tpl.querySelector(".composition").innerText = textes.join(", ");
+  tpl.querySelector(".disponibilite").innerText = formaterDisponibilites(menu.availability);
 
   const boutonDesactiver = tpl.querySelector(".bouton-desactiver");
   if (menu.is_active) {
@@ -53,6 +54,23 @@ async function afficherChoixProduits() {
   }
 }
 
+function afficherChoixJours() {
+  const ordreJours = [1, 2, 3, 4, 5, 6, 0];
+  const zone = document.getElementById("choix-jours");
+
+  for (const numero of ordreJours) {
+    const ligne = document.createElement("label");
+    ligne.innerText = " " + nomsJours[numero];
+
+    const caseJour = document.createElement("input");
+    caseJour.type = "checkbox";
+    caseJour.value = numero;
+
+    ligne.prepend(caseJour);
+    zone.appendChild(ligne);
+  }
+}
+
 async function envoyerCreationMenu(evenement) {
   evenement.preventDefault();
 
@@ -66,11 +84,22 @@ async function envoyerCreationMenu(evenement) {
     }
   }
 
+  const disponibilites = [];
+  for (const caseJour of document.querySelectorAll("#choix-jours input:checked")) {
+    disponibilites.push({ weekday: Number(caseJour.value) });
+  }
+  const debut = document.getElementById("debut-menu").value;
+  const fin = document.getElementById("fin-menu").value;
+  if (debut && fin) {
+    disponibilites.push({ start_date: debut, end_date: fin });
+  }
+
   const menu = {
     name: document.getElementById("nom-menu").value,
     description: document.getElementById("description-menu").value,
     price_cents: Math.round(prixEnEuros * 100),
-    products: produitsDuMenu
+    products: produitsDuMenu,
+    availability: disponibilites
   };
 
   const reponse = await creerMenu(menu);
@@ -96,3 +125,4 @@ document.getElementById("formulaire-creation-menu").addEventListener("submit", e
 
 chargerMenus();
 afficherChoixProduits();
+afficherChoixJours();

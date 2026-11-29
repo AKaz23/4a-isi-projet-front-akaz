@@ -12,15 +12,7 @@ function afficherMenu(menu) {
     composition.appendChild(ligne);
   }
 
-  const textes = [];
-  for (const disponibilite of menu.availability) {
-    if (disponibilite.start_date) {
-      textes.push("du " + formaterDate(disponibilite.start_date) + " au " + formaterDate(disponibilite.end_date));
-    } else {
-      textes.push(nomsJours[disponibilite.weekday]);
-    }
-  }
-  tpl.querySelector(".jours").innerText = "Disponible : " + textes.join(", ");
+  tpl.querySelector(".jours").innerText = "Disponible : " + formaterDisponibilites(menu.availability);
 
   const bouton = tpl.querySelector(".bouton-ajouter");
   if (getUtilisateur()) {

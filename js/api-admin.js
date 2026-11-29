@@ -59,7 +59,7 @@ async function creerMenu(menu) {
     price_cents: menu.price_cents,
     is_active: true,
     products: produits,
-    availability: []
+    availability: menu.availability
   };
   menusFictifs.push(nouveauMenu);
 
