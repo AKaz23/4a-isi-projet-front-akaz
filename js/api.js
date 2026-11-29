@@ -203,14 +203,22 @@ async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
 }
 
 async function reserver(dateRetrait, articles) {
-  return {
-    id: 1,
-    user_id: 10,
-    pickup_date: dateRetrait,
-    status: "en_attente",
-    created_at: new Date().toISOString(),
-    items: articles
-  };
+  if (!UTILISER_LE_BACK) {
+    return {
+      id: 1,
+      user_id: 10,
+      pickup_date: dateRetrait,
+      status: "en_attente",
+      created_at: new Date().toISOString(),
+      items: articles
+    };
+  }
+  const reponse = await fetch(ADRESSE_API + "/reservations", {
+    method: "POST",
+    headers: enTetesConnecte(),
+    body: JSON.stringify({ pickup_date: dateRetrait, items: articles })
+  });
+  return await reponse.json();
 }
 
 const reservationsFictives = [

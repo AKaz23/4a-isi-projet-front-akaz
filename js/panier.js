@@ -130,6 +130,11 @@ async function envoyerReservation(evenement) {
 
   const reservation = await reserver(date, articlesAReserver);
 
+  if (reservation.detail) {
+    afficherMessage(reservation.detail, true);
+    return;
+  }
+
   enregistrerPanier([]);
   afficherPanier();
   afficherMessage("Réservation n°" + reservation.id + " enregistrée pour le " + nomDuJour(date) + " " + formaterDate(date) + ". Paiement sur place au retrait.", false);
