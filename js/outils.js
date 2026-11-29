@@ -17,6 +17,10 @@ function dateDuJour() {
   return annee + "-" + mois + "-" + jour;
 }
 
+function numeroDuJour(date) {
+  return new Date(date + "T00:00").getDay();
+}
+
 function nomDuJour(date) {
-  return nomsJours[new Date(date + "T00:00").getDay()];
+  return nomsJours[numeroDuJour(date)];
 }

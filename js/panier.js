@@ -78,6 +78,31 @@ async function estFerme(date) {
   return false;
 }
 
+function menuDisponible(menu, date) {
+  for (const disponibilite of menu.availability) {
+    if (disponibilite.start_date) {
+      if (date >= disponibilite.start_date && date <= disponibilite.end_date) {
+        return true;
+      }
+    } else if (disponibilite.weekday === numeroDuJour(date)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function trouverMenuIndisponible(date) {
+  const menus = await getMenus();
+  for (const article of getPanier()) {
+    for (const menu of menus) {
+      if (menu.id === article.menu_id && !menuDisponible(menu, date)) {
+        return menu.name;
+      }
+    }
+  }
+  return null;
+}
+
 async function envoyerReservation(evenement) {
   evenement.preventDefault();
 
@@ -85,6 +110,12 @@ async function envoyerReservation(evenement) {
 
   if (await estFerme(date)) {
     afficherMessage("Nous sommes fermés le " + formaterDate(date) + ".", true);
+    return;
+  }
+
+  const menuIndisponible = await trouverMenuIndisponible(date);
+  if (menuIndisponible) {
+    afficherMessage(menuIndisponible + " n'est pas proposé le " + nomDuJour(date) + " " + formaterDate(date) + ".", true);
     return;
   }
 
