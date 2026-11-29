@@ -16,6 +16,20 @@ function afficherProduit(produit) {
     texteStock.classList.add("epuise");
   }
 
+  const bouton = tpl.querySelector(".bouton-ajouter");
+  if (getUtilisateur() && produit.is_available && produit.stock_quantity > 0) {
+    bouton.hidden = false;
+  }
+  bouton.addEventListener("click", function () {
+    ajouterAuPanier({
+      product_id: produit.id,
+      menu_id: null,
+      name: produit.name,
+      price_cents: produit.price_cents
+    });
+    bouton.innerText = "Ajouté !";
+  });
+
   document.getElementById("liste-produits").appendChild(tpl);
 }
 
