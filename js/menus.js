@@ -22,6 +22,20 @@ function afficherMenu(menu) {
   }
   tpl.querySelector(".jours").innerText = "Disponible : " + textes.join(", ");
 
+  const bouton = tpl.querySelector(".bouton-ajouter");
+  if (getUtilisateur()) {
+    bouton.hidden = false;
+  }
+  bouton.addEventListener("click", function () {
+    ajouterAuPanier({
+      product_id: null,
+      menu_id: menu.id,
+      name: menu.name,
+      price_cents: menu.price_cents
+    });
+    bouton.innerText = "Ajouté !";
+  });
+
   document.getElementById("liste-menus").appendChild(tpl);
 }
 
