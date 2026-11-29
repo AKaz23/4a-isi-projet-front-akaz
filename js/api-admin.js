@@ -15,3 +15,16 @@ async function creerProduit(produit) {
     message: "Produit créé"
   };
 }
+
+async function modifierProduit(id, modifications) {
+  for (const produit of produitsFictifs) {
+    if (produit.id === id) {
+      Object.assign(produit, modifications);
+    }
+  }
+
+  return {
+    id: id,
+    message: "Produit modifié"
+  };
+}

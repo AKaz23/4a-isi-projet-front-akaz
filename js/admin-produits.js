@@ -1,3 +1,5 @@
+let idProduitModifie = null;
+
 function afficherLigneProduit(produit) {
   const tpl = document.importNode(document.getElementById("tpl-ligne-produit").content, true);
 
@@ -6,6 +8,10 @@ function afficherLigneProduit(produit) {
   tpl.querySelector(".stock").innerText = produit.stock_quantity;
   tpl.querySelector(".disponible").innerText = formaterOuiNon(produit.is_available);
   tpl.querySelector(".actif").innerText = formaterOuiNon(produit.is_active);
+
+  tpl.querySelector(".bouton-modifier").addEventListener("click", function () {
+    ouvrirModification(produit);
+  });
 
   document.getElementById("lignes-produits").appendChild(tpl);
 }
@@ -37,6 +43,35 @@ async function envoyerCreationProduit(evenement) {
   chargerProduits();
 }
 
+function ouvrirModification(produit) {
+  idProduitModifie = produit.id;
+
+  document.getElementById("nom-produit-modifie").value = produit.name;
+  document.getElementById("description-produit-modifie").value = produit.description;
+  document.getElementById("prix-produit-modifie").value = produit.price_cents / 100;
+
+  document.getElementById("zone-modification").hidden = false;
+}
+
+async function envoyerModificationProduit(evenement) {
+  evenement.preventDefault();
+
+  const prixEnEuros = Number(document.getElementById("prix-produit-modifie").value);
+
+  const modifications = {
+    name: document.getElementById("nom-produit-modifie").value,
+    description: document.getElementById("description-produit-modifie").value,
+    price_cents: Math.round(prixEnEuros * 100)
+  };
+
+  const reponse = await modifierProduit(idProduitModifie, modifications);
+  document.getElementById("message").innerText = reponse.message + " (id " + reponse.id + ")";
+
+  document.getElementById("zone-modification").hidden = true;
+  chargerProduits();
+}
+
 document.getElementById("formulaire-creation-produit").addEventListener("submit", envoyerCreationProduit);
+document.getElementById("formulaire-modification-produit").addEventListener("submit", envoyerModificationProduit);
 
 chargerProduits();

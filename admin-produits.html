@@ -34,10 +34,24 @@
           <th>Stock</th>
           <th>Disponible</th>
           <th>Actif</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody id="lignes-produits"></tbody>
     </table>
+
+    <div id="zone-modification" hidden>
+      <h3>Modifier un produit</h3>
+      <form id="formulaire-modification-produit">
+        <label for="nom-produit-modifie">Nom</label>
+        <input type="text" id="nom-produit-modifie" required>
+        <label for="description-produit-modifie">Description</label>
+        <input type="text" id="description-produit-modifie">
+        <label for="prix-produit-modifie">Prix (€)</label>
+        <input type="number" id="prix-produit-modifie" min="0" step="0.01" required>
+        <button type="submit">Enregistrer</button>
+      </form>
+    </div>
 
     <h3>Ajouter un produit</h3>
     <form id="formulaire-creation-produit">
@@ -61,6 +75,7 @@
       <td class="stock"></td>
       <td class="disponible"></td>
       <td class="actif"></td>
+      <td><button type="button" class="bouton-modifier">Modifier</button></td>
     </tr>
   </template>
 
