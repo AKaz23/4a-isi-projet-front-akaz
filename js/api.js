@@ -134,7 +134,11 @@ const fermeturesFictives = [
 ];
 
 async function getFermetures() {
-  return fermeturesFictives;
+  if (!UTILISER_LE_BACK) {
+    return fermeturesFictives;
+  }
+  const reponse = await fetch(ADRESSE_API + "/closures");
+  return await reponse.json();
 }
 
 async function inscrire(nomUtilisateur) {
