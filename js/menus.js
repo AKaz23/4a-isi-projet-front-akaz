@@ -5,6 +5,13 @@ function afficherMenu(menu) {
   tpl.querySelector(".description").innerText = menu.description;
   tpl.querySelector(".prix").innerText = formaterPrix(menu.price_cents);
 
+  const composition = tpl.querySelector(".composition");
+  for (const produit of menu.products) {
+    const ligne = document.createElement("li");
+    ligne.innerText = produit.quantity + " x " + produit.name;
+    composition.appendChild(ligne);
+  }
+
   document.getElementById("liste-menus").appendChild(tpl);
 }
 

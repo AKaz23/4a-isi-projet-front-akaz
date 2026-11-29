@@ -56,21 +56,32 @@ const menusFictifs = [
     name: "Menu midi",
     description: "Formule complète du midi",
     price_cents: 450,
-    is_active: true
+    is_active: true,
+    products: [
+      { product_id: 1, name: "Sandwich jambon", quantity: 1 },
+      { product_id: 3, name: "Cookie", quantity: 1 }
+    ]
   },
   {
     id: 2,
     name: "Menu léger",
     description: "Formule légère et fraîche",
     price_cents: 600,
-    is_active: true
+    is_active: true,
+    products: [
+      { product_id: 2, name: "Salade César", quantity: 1 },
+      { product_id: 3, name: "Cookie", quantity: 2 }
+    ]
   },
   {
     id: 3,
     name: "Ancien menu",
     description: "Plus proposé",
     price_cents: 500,
-    is_active: false
+    is_active: false,
+    products: [
+      { product_id: 5, name: "Ancien wrap", quantity: 1 }
+    ]
   }
 ];
 
