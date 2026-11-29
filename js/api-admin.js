@@ -72,3 +72,28 @@ async function desactiverMenu(id) {
     is_active: false
   };
 }
+
+async function ajouterFermeture(date, raison) {
+  fermeturesFictives.push({
+    closed_date: date,
+    reason: raison
+  });
+
+  return {
+    closed_date: date,
+    message: "Jour de fermeture ajouté"
+  };
+}
+
+async function supprimerFermeture(date) {
+  for (let i = 0; i < fermeturesFictives.length; i++) {
+    if (fermeturesFictives[i].closed_date === date) {
+      fermeturesFictives.splice(i, 1);
+    }
+  }
+
+  return {
+    closed_date: date,
+    message: "Jour de fermeture supprimé"
+  };
+}
