@@ -253,5 +253,11 @@ const reservationsFictives = [
 ];
 
 async function getReservations() {
-  return reservationsFictives;
+  if (!UTILISER_LE_BACK) {
+    return reservationsFictives;
+  }
+  const reponse = await fetch(ADRESSE_API + "/reservations", {
+    headers: enTetesConnecte()
+  });
+  return await reponse.json();
 }

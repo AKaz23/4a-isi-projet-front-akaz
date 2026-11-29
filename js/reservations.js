@@ -25,6 +25,11 @@ function afficherReservation(reservation) {
 async function chargerReservations() {
   const reservations = await getReservations();
 
+  if (reservations.detail) {
+    document.getElementById("message").innerText = reservations.detail;
+    return;
+  }
+
   if (reservations.length === 0) {
     document.getElementById("aucune-reservation").hidden = false;
   }
