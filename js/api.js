@@ -127,10 +127,15 @@ async function inscrire(nomUtilisateur) {
 }
 
 async function connecter(nomUtilisateur, motDePasse) {
+  let role = "user";
+  if (nomUtilisateur === "admin") {
+    role = "admin";
+  }
+
   return {
     id: 10,
     username: nomUtilisateur,
-    role: "user",
+    role: role,
     is_blocked: nomUtilisateur === "bloque"
   };
 }
