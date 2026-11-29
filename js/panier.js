@@ -33,6 +33,15 @@ function afficherPanier() {
     });
     ligne.appendChild(boutonPlus);
 
+    const boutonRetirer = document.createElement("button");
+    boutonRetirer.innerText = "Retirer";
+    boutonRetirer.addEventListener("click", function () {
+      panier.splice(panier.indexOf(article), 1);
+      enregistrerPanier(panier);
+      afficherPanier();
+    });
+    ligne.appendChild(boutonRetirer);
+
     liste.appendChild(ligne);
     total = total + prixArticle;
   }
