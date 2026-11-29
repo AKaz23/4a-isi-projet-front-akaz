@@ -3,7 +3,7 @@ function afficherProduit(produit) {
 
   tpl.querySelector(".nom").innerText = produit.name;
   tpl.querySelector(".description").innerText = produit.description;
-  tpl.querySelector(".prix").innerText = (produit.price_cents / 100).toFixed(2) + " €";
+  tpl.querySelector(".prix").innerText = formaterPrix(produit.price_cents);
 
   const texteStock = tpl.querySelector(".stock");
   if (!produit.is_available) {

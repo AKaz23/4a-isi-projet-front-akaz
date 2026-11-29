@@ -3,7 +3,7 @@ function afficherMenu(menu) {
 
   tpl.querySelector(".nom").innerText = menu.name;
   tpl.querySelector(".description").innerText = menu.description;
-  tpl.querySelector(".prix").innerText = (menu.price_cents / 100).toFixed(2) + " €";
+  tpl.querySelector(".prix").innerText = formaterPrix(menu.price_cents);
 
   document.getElementById("liste-menus").appendChild(tpl);
 }
