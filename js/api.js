@@ -60,6 +60,13 @@ const menusFictifs = [
     products: [
       { product_id: 1, name: "Sandwich jambon", quantity: 1 },
       { product_id: 3, name: "Cookie", quantity: 1 }
+    ],
+    availability: [
+      { weekday: 1 },
+      { weekday: 2 },
+      { weekday: 3 },
+      { weekday: 4 },
+      { weekday: 5 }
     ]
   },
   {
@@ -71,6 +78,10 @@ const menusFictifs = [
     products: [
       { product_id: 2, name: "Salade César", quantity: 1 },
       { product_id: 3, name: "Cookie", quantity: 2 }
+    ],
+    availability: [
+      { weekday: 3 },
+      { weekday: 5 }
     ]
   },
   {
@@ -81,6 +92,9 @@ const menusFictifs = [
     is_active: false,
     products: [
       { product_id: 5, name: "Ancien wrap", quantity: 1 }
+    ],
+    availability: [
+      { weekday: 1 }
     ]
   }
 ];

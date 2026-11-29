@@ -12,6 +12,12 @@ function afficherMenu(menu) {
     composition.appendChild(ligne);
   }
 
+  const jours = [];
+  for (const disponibilite of menu.availability) {
+    jours.push(nomsJours[disponibilite.weekday]);
+  }
+  tpl.querySelector(".jours").innerText = "Disponible : " + jours.join(", ");
+
   document.getElementById("liste-menus").appendChild(tpl);
 }
 
