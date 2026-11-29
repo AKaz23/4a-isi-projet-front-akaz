@@ -49,6 +49,8 @@ function ouvrirModification(produit) {
   document.getElementById("nom-produit-modifie").value = produit.name;
   document.getElementById("description-produit-modifie").value = produit.description;
   document.getElementById("prix-produit-modifie").value = produit.price_cents / 100;
+  document.getElementById("stock-produit-modifie").value = produit.stock_quantity;
+  document.getElementById("disponible-produit-modifie").checked = produit.is_available;
 
   document.getElementById("zone-modification").hidden = false;
 }
@@ -61,7 +63,9 @@ async function envoyerModificationProduit(evenement) {
   const modifications = {
     name: document.getElementById("nom-produit-modifie").value,
     description: document.getElementById("description-produit-modifie").value,
-    price_cents: Math.round(prixEnEuros * 100)
+    price_cents: Math.round(prixEnEuros * 100),
+    stock_quantity: Number(document.getElementById("stock-produit-modifie").value),
+    is_available: document.getElementById("disponible-produit-modifie").checked
   };
 
   const reponse = await modifierProduit(idProduitModifie, modifications);
