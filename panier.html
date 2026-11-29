@@ -27,6 +27,15 @@
     <h2>Mon panier</h2>
     <ul id="liste-panier"></ul>
     <p id="total"></p>
+
+    <div id="zone-reservation" hidden>
+      <form id="formulaire-reservation">
+        <label for="date-retrait">Date de retrait</label>
+        <input type="date" id="date-retrait" required>
+        <button type="submit">Réserver</button>
+      </form>
+      <p id="message-reservation"></p>
+    </div>
   </main>
 
   <script src="js/session.js"></script>

@@ -48,9 +48,23 @@ function afficherPanier() {
 
   if (panier.length === 0) {
     document.getElementById("total").innerText = "Votre panier est vide.";
+    document.getElementById("zone-reservation").hidden = true;
   } else {
     document.getElementById("total").innerText = "Total : " + formaterPrix(total);
+    document.getElementById("zone-reservation").hidden = false;
   }
 }
+
+const champDate = document.getElementById("date-retrait");
+champDate.min = dateDuJour();
+
+function envoyerReservation(evenement) {
+  evenement.preventDefault();
+
+  const date = champDate.value;
+  document.getElementById("message-reservation").innerText = "Retrait prévu le " + nomDuJour(date) + " " + formaterDate(date);
+}
+
+document.getElementById("formulaire-reservation").addEventListener("submit", envoyerReservation);
 
 afficherPanier();
