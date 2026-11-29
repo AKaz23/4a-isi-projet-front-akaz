@@ -43,13 +43,22 @@ async function desactiverProduit(id) {
 }
 
 async function creerMenu(menu) {
+  const produits = [];
+  for (const choix of menu.products) {
+    for (const produit of produitsFictifs) {
+      if (produit.id === choix.product_id) {
+        produits.push({ product_id: produit.id, name: produit.name, quantity: choix.quantity });
+      }
+    }
+  }
+
   const nouveauMenu = {
     id: menusFictifs.length + 1,
     name: menu.name,
     description: menu.description,
     price_cents: menu.price_cents,
     is_active: true,
-    products: [],
+    products: produits,
     availability: []
   };
   menusFictifs.push(nouveauMenu);

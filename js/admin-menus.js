@@ -6,6 +6,12 @@ function afficherLigneMenu(menu) {
   tpl.querySelector(".prix").innerText = formaterPrix(menu.price_cents);
   tpl.querySelector(".actif").innerText = formaterOuiNon(menu.is_active);
 
+  const textes = [];
+  for (const produit of menu.products) {
+    textes.push(produit.quantity + " x " + produit.name);
+  }
+  tpl.querySelector(".composition").innerText = textes.join(", ");
+
   const boutonDesactiver = tpl.querySelector(".bouton-desactiver");
   if (menu.is_active) {
     boutonDesactiver.addEventListener("click", function () {
@@ -26,15 +32,45 @@ async function chargerMenus() {
   }
 }
 
+async function afficherChoixProduits() {
+  const produits = await getProduits();
+  const zone = document.getElementById("choix-produits");
+
+  for (const produit of produits) {
+    if (produit.is_active) {
+      const ligne = document.createElement("label");
+      ligne.innerText = produit.name + " ";
+
+      const quantite = document.createElement("input");
+      quantite.type = "number";
+      quantite.min = "0";
+      quantite.defaultValue = "0";
+      quantite.dataset.produit = produit.id;
+
+      ligne.appendChild(quantite);
+      zone.appendChild(ligne);
+    }
+  }
+}
+
 async function envoyerCreationMenu(evenement) {
   evenement.preventDefault();
 
   const prixEnEuros = Number(document.getElementById("prix-menu").value);
 
+  const produitsDuMenu = [];
+  for (const champ of document.querySelectorAll("#choix-produits input")) {
+    const quantite = Number(champ.value);
+    if (quantite > 0) {
+      produitsDuMenu.push({ product_id: Number(champ.dataset.produit), quantity: quantite });
+    }
+  }
+
   const menu = {
     name: document.getElementById("nom-menu").value,
     description: document.getElementById("description-menu").value,
-    price_cents: Math.round(prixEnEuros * 100)
+    price_cents: Math.round(prixEnEuros * 100),
+    products: produitsDuMenu
   };
 
   const reponse = await creerMenu(menu);
@@ -59,3 +95,4 @@ async function envoyerDesactivationMenu(menu) {
 document.getElementById("formulaire-creation-menu").addEventListener("submit", envoyerCreationMenu);
 
 chargerMenus();
+afficherChoixProduits();
