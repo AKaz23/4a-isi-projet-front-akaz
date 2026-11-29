@@ -96,6 +96,20 @@ const menusFictifs = [
     availability: [
       { weekday: 1 }
     ]
+  },
+  {
+    id: 4,
+    name: "Menu de Noël",
+    description: "Spécial fêtes",
+    price_cents: 900,
+    is_active: true,
+    products: [
+      { product_id: 2, name: "Salade César", quantity: 1 },
+      { product_id: 3, name: "Cookie", quantity: 2 }
+    ],
+    availability: [
+      { start_date: "2026-12-20", end_date: "2026-12-24" }
+    ]
   }
 ];
 
