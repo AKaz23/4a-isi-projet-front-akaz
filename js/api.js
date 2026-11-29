@@ -166,3 +166,38 @@ async function reserver(dateRetrait, articles) {
     items: articles
   };
 }
+
+const reservationsFictives = [
+  {
+    id: 3,
+    user_id: 10,
+    pickup_date: "2026-12-04",
+    status: "en_attente",
+    items: [
+      { product_id: 1, menu_id: null, quantity: 2, unit_price_cents: 350, item_name_snapshot: "Sandwich jambon" },
+      { product_id: null, menu_id: 1, quantity: 1, unit_price_cents: 450, item_name_snapshot: "Menu midi" }
+    ]
+  },
+  {
+    id: 2,
+    user_id: 10,
+    pickup_date: "2026-11-20",
+    status: "recuperee",
+    items: [
+      { product_id: 2, menu_id: null, quantity: 1, unit_price_cents: 500, item_name_snapshot: "Salade César" }
+    ]
+  },
+  {
+    id: 1,
+    user_id: 10,
+    pickup_date: "2026-11-13",
+    status: "non_honoree",
+    items: [
+      { product_id: 3, menu_id: null, quantity: 2, unit_price_cents: 120, item_name_snapshot: "Cookie" }
+    ]
+  }
+];
+
+async function getReservations() {
+  return reservationsFictives;
+}

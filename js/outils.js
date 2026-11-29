@@ -1,5 +1,19 @@
 const nomsJours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
+const libellesStatuts = {
+  en_attente: "En attente",
+  recuperee: "Récupérée",
+  annulee: "Annulée",
+  non_honoree: "Non honorée"
+};
+
+function libelleStatut(statut) {
+  if (libellesStatuts[statut]) {
+    return libellesStatuts[statut];
+  }
+  return statut;
+}
+
 function formaterPrix(centimes) {
   return (centimes / 100).toFixed(2) + " €";
 }

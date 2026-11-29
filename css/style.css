@@ -29,7 +29,8 @@ main {
 }
 
 #liste-produits,
-#liste-menus {
+#liste-menus,
+#liste-reservations {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
