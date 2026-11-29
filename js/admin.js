@@ -5,4 +5,11 @@ function verifierAdmin() {
   }
 }
 
+function formaterOuiNon(valeur) {
+  if (valeur) {
+    return "Oui";
+  }
+  return "Non";
+}
+
 verifierAdmin();
