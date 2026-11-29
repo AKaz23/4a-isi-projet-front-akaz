@@ -65,6 +65,61 @@ Sans back, mettre `UTILISER_LE_BACK = false` en haut de `js/api.js` : le site ut
 - En cas d'erreur, le back renvoie `{ "detail": "..." }`, et le front affiche ce message. Si le back ne répond pas, le front affiche « Le serveur ne répond pas ».
 - Si le token n'est plus valide, l'utilisateur est déconnecté et renvoyé vers la connexion.
 
+## Schémas des échanges
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Navigateur
+        Pages["Pages HTML"] --> Scripts["Scripts des pages"]
+        Scripts --> Session["js/session.js"]
+        Session --> Stockage[("localStorage")]
+        Scripts --> Api["js/api.js"]
+    end
+    Api -- "requêtes HTTP + JSON" --> Back["Back FastAPI"]
+    Back --> Bdd[("SQLite")]
+```
+
+### Connexion puis réservation
+
+```mermaid
+sequenceDiagram
+    actor U as Utilisateur
+    participant F as Front
+    participant B as Back
+    participant D as SQLite
+    U->>F: nom et mot de passe
+    F->>B: POST /api/login
+    B->>D: cherche l'utilisateur
+    D-->>B: utilisateur et hash du mot de passe
+    B-->>F: id, username, role, is_blocked, token
+    F->>F: garde l'utilisateur dans localStorage
+    U->>F: ajoute des articles et choisit une date
+    F->>B: GET /api/closures et GET /api/menus
+    B-->>F: jours de fermeture et menus
+    F->>F: vérifie la fermeture et la disponibilité des menus
+    F->>B: POST /api/reservations avec Authorization Bearer token
+    B->>D: enregistre la réservation
+    B-->>F: 201, réservation en_attente
+    F-->>U: confirmation et panier vidé
+```
+
+### Gestion des erreurs
+
+```mermaid
+flowchart TD
+    A["appelerApi"] --> B{"Le back répond ?"}
+    B -- non --> C["detail : le serveur ne répond pas"]
+    B -- oui --> D{"Code 401 et utilisateur connecté ?"}
+    D -- oui --> E["Déconnexion puis page de connexion"]
+    D -- non --> F["Réponse JSON"]
+    F --> G{"Contient detail ?"}
+    G -- oui --> H["Message d'erreur en rouge"]
+    G -- non --> I["Affichage normal"]
+    C --> H
+```
+
 ## Conventions communes
 
 | Donnée | Règle |
