@@ -1,6 +1,13 @@
 const ADRESSE_API = "http://127.0.0.1:8000/api";
 const UTILISER_LE_BACK = true;
 
+function enTetesConnecte() {
+  return {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer " + getUtilisateur().token
+  };
+}
+
 const produitsFictifs = [
   {
     id: 1,
@@ -182,9 +189,17 @@ async function connecter(nomUtilisateur, motDePasse) {
 }
 
 async function changerMotDePasse(ancienMotDePasse, nouveauMotDePasse) {
-  return {
-    message: "Mot de passe mis à jour"
-  };
+  if (!UTILISER_LE_BACK) {
+    return {
+      message: "Mot de passe mis à jour"
+    };
+  }
+  const reponse = await fetch(ADRESSE_API + "/users/password", {
+    method: "PATCH",
+    headers: enTetesConnecte(),
+    body: JSON.stringify({ old_password: ancienMotDePasse, new_password: nouveauMotDePasse })
+  });
+  return await reponse.json();
 }
 
 async function reserver(dateRetrait, articles) {
