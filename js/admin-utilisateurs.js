@@ -1,9 +1,20 @@
-function afficherLigneUtilisateur(utilisateur) {
+function compterNonHonorees(utilisateur, reservations) {
+  let nombre = 0;
+  for (const reservation of reservations) {
+    if (reservation.user_id === utilisateur.id && reservation.status === "non_honoree") {
+      nombre = nombre + 1;
+    }
+  }
+  return nombre;
+}
+
+function afficherLigneUtilisateur(utilisateur, nonHonorees) {
   const tpl = document.importNode(document.getElementById("tpl-ligne-utilisateur").content, true);
 
   tpl.querySelector(".nom-utilisateur").innerText = utilisateur.username;
   tpl.querySelector(".role").innerText = utilisateur.role;
   tpl.querySelector(".bloque").innerText = formaterOuiNon(utilisateur.is_blocked);
+  tpl.querySelector(".non-honorees").innerText = nonHonorees;
 
   const boutonBloquer = tpl.querySelector(".bouton-bloquer");
   if (utilisateur.role === "user" && !utilisateur.is_blocked) {
@@ -28,9 +39,10 @@ function afficherLigneUtilisateur(utilisateur) {
 
 async function chargerUtilisateurs() {
   const utilisateurs = await getUtilisateurs();
+  const reservations = await getToutesLesReservations();
   document.getElementById("lignes-utilisateurs").innerText = "";
   for (const utilisateur of utilisateurs) {
-    afficherLigneUtilisateur(utilisateur);
+    afficherLigneUtilisateur(utilisateur, compterNonHonorees(utilisateur, reservations));
   }
 }
 
