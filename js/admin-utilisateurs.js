@@ -14,6 +14,15 @@ function afficherLigneUtilisateur(utilisateur) {
     boutonBloquer.hidden = true;
   }
 
+  const boutonDebloquer = tpl.querySelector(".bouton-debloquer");
+  if (utilisateur.is_blocked) {
+    boutonDebloquer.addEventListener("click", function () {
+      envoyerDeblocageUtilisateur(utilisateur);
+    });
+  } else {
+    boutonDebloquer.hidden = true;
+  }
+
   document.getElementById("lignes-utilisateurs").appendChild(tpl);
 }
 
@@ -33,6 +42,13 @@ async function envoyerBlocageUtilisateur(utilisateur) {
 
   const reponse = await bloquerUtilisateur(utilisateur.id);
   document.getElementById("message").innerText = "Utilisateur bloqué (id " + reponse.id + ")";
+
+  chargerUtilisateurs();
+}
+
+async function envoyerDeblocageUtilisateur(utilisateur) {
+  const reponse = await debloquerUtilisateur(utilisateur.id);
+  document.getElementById("message").innerText = "Utilisateur débloqué (id " + reponse.id + ")";
 
   chargerUtilisateurs();
 }

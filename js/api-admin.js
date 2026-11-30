@@ -180,3 +180,16 @@ async function changerStatutReservation(id, statut) {
     status: statut
   };
 }
+
+async function debloquerUtilisateur(id) {
+  for (const utilisateur of utilisateursFictifs) {
+    if (utilisateur.id === id) {
+      utilisateur.is_blocked = false;
+    }
+  }
+
+  return {
+    id: id,
+    is_blocked: false
+  };
+}
