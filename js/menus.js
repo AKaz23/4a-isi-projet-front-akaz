@@ -38,6 +38,7 @@ async function chargerMenus() {
     document.getElementById("message").innerText = menus.detail;
     return;
   }
+
   for (const menu of menus) {
     if (menu.is_active) {
       afficherMenu(menu);

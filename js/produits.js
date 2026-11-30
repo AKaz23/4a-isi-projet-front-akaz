@@ -40,6 +40,7 @@ async function chargerProduits() {
     document.getElementById("message").innerText = produits.detail;
     return;
   }
+
   for (const produit of produits) {
     if (produit.is_active) {
       afficherProduit(produit);

@@ -131,6 +131,19 @@ async function bloquerUtilisateur(id) {
   };
 }
 
+async function debloquerUtilisateur(id) {
+  for (const utilisateur of utilisateursFictifs) {
+    if (utilisateur.id === id) {
+      utilisateur.is_blocked = false;
+    }
+  }
+
+  return {
+    id: id,
+    is_blocked: false
+  };
+}
+
 const reservationsAdminFictives = [
   {
     id: 3,
@@ -178,18 +191,5 @@ async function changerStatutReservation(id, statut) {
   return {
     id: id,
     status: statut
-  };
-}
-
-async function debloquerUtilisateur(id) {
-  for (const utilisateur of utilisateursFictifs) {
-    if (utilisateur.id === id) {
-      utilisateur.is_blocked = false;
-    }
-  }
-
-  return {
-    id: id,
-    is_blocked: false
   };
 }
