@@ -198,18 +198,27 @@ const reservationsAdminFictives = [
 ];
 
 async function getToutesLesReservations() {
-  return reservationsAdminFictives;
+  if (!UTILISER_LE_BACK) {
+    return reservationsAdminFictives;
+  }
+  return await appelerApi("/admin/reservations", {
+    headers: enTetesConnecte()
+  });
 }
 
 async function changerStatutReservation(id, statut) {
-  for (const reservation of reservationsAdminFictives) {
-    if (reservation.id === id) {
-      reservation.status = statut;
+  if (!UTILISER_LE_BACK) {
+    for (const reservation of reservationsAdminFictives) {
+      if (reservation.id === id) {
+        reservation.status = statut;
+        return reservation;
+      }
     }
+    return { detail: "Réservation introuvable" };
   }
-
-  return {
-    id: id,
-    status: statut
-  };
+  return await appelerApi("/admin/reservations/" + id + "/status", {
+    method: "PATCH",
+    headers: enTetesConnecte(),
+    body: JSON.stringify({ status: statut })
+  });
 }

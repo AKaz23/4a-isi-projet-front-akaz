@@ -33,13 +33,25 @@ function afficherLigneReservation(reservation) {
 }
 
 async function envoyerStatut(reservation, statut) {
-  await changerStatutReservation(reservation.id, statut);
+  const reponse = await changerStatutReservation(reservation.id, statut);
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
   document.getElementById("message").innerText = "Réservation n°" + reservation.id + " : " + libelleStatut(statut);
   chargerReservations();
 }
 
 async function chargerReservations() {
   const reservations = await getToutesLesReservations();
+
+  if (reservations.detail) {
+    document.getElementById("message").innerText = reservations.detail;
+    return;
+  }
+
   document.getElementById("lignes-reservations").innerText = "";
   for (const reservation of reservations) {
     afficherLigneReservation(reservation);
