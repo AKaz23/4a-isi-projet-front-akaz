@@ -1,4 +1,4 @@
-const nomsJours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const nomsJours = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
 const libellesStatuts = {
   en_attente: "En attente",
@@ -44,7 +44,11 @@ function dateDuJour() {
 }
 
 function numeroDuJour(date) {
-  return new Date(date + "T00:00").getDay();
+  const numero = new Date(date + "T00:00").getDay();
+  if (numero === 0) {
+    return 7;
+  }
+  return numero;
 }
 
 function nomDuJour(date) {

@@ -65,10 +65,9 @@ async function afficherChoixProduits() {
 }
 
 function afficherChoixJours() {
-  const ordreJours = [1, 2, 3, 4, 5, 6, 0];
   const zone = document.getElementById("choix-jours");
 
-  for (const numero of ordreJours) {
+  for (let numero = 1; numero <= 7; numero++) {
     const ligne = document.createElement("label");
     ligne.innerText = " " + nomsJours[numero];
 
