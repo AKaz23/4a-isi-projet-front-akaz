@@ -15,7 +15,11 @@ async function appelerApi(chemin, options) {
       localStorage.removeItem("utilisateur");
       window.location.href = "connexion.html?session=expiree";
     }
-    return await reponse.json();
+    const donnees = await reponse.json();
+    if (Array.isArray(donnees.detail)) {
+      donnees.detail = "Données invalides.";
+    }
+    return donnees;
   } catch (erreur) {
     return { detail: "Le serveur ne répond pas. Réessayez plus tard." };
   }
