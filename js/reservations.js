@@ -39,4 +39,6 @@ async function chargerReservations() {
   }
 }
 
-chargerReservations();
+if (getUtilisateur()) {
+  chargerReservations();
+}
