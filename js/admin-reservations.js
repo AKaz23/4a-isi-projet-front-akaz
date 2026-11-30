@@ -15,7 +15,27 @@ function afficherLigneReservation(reservation) {
   tpl.querySelector(".total").innerText = formaterPrix(total);
   tpl.querySelector(".statut").innerText = libelleStatut(reservation.status);
 
+  const boutonRecuperee = tpl.querySelector(".bouton-recuperee");
+  const boutonNonHonoree = tpl.querySelector(".bouton-non-honoree");
+  if (reservation.status === "en_attente") {
+    boutonRecuperee.addEventListener("click", function () {
+      envoyerStatut(reservation, "recuperee");
+    });
+    boutonNonHonoree.addEventListener("click", function () {
+      envoyerStatut(reservation, "non_honoree");
+    });
+  } else {
+    boutonRecuperee.hidden = true;
+    boutonNonHonoree.hidden = true;
+  }
+
   document.getElementById("lignes-reservations").appendChild(tpl);
+}
+
+async function envoyerStatut(reservation, statut) {
+  await changerStatutReservation(reservation.id, statut);
+  document.getElementById("message").innerText = "Réservation n°" + reservation.id + " : " + libelleStatut(statut);
+  chargerReservations();
 }
 
 async function chargerReservations() {

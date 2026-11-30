@@ -167,3 +167,16 @@ const reservationsAdminFictives = [
 async function getToutesLesReservations() {
   return reservationsAdminFictives;
 }
+
+async function changerStatutReservation(id, statut) {
+  for (const reservation of reservationsAdminFictives) {
+    if (reservation.id === id) {
+      reservation.status = statut;
+    }
+  }
+
+  return {
+    id: id,
+    status: statut
+  };
+}

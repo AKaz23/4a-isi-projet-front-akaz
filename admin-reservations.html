@@ -35,10 +35,12 @@
           <th>Articles</th>
           <th>Total</th>
           <th>Statut</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody id="lignes-reservations"></tbody>
     </table>
+    <p id="message"></p>
   </main>
 
   <template id="tpl-ligne-reservation">
@@ -49,6 +51,10 @@
       <td class="articles"></td>
       <td class="total"></td>
       <td class="statut"></td>
+      <td>
+        <button type="button" class="bouton-recuperee">Récupérée</button>
+        <button type="button" class="bouton-non-honoree">Non honorée</button>
+      </td>
     </tr>
   </template>
 
