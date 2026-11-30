@@ -27,6 +27,12 @@ function afficherLigneMenu(menu) {
 
 async function chargerMenus() {
   const menus = await getMenus();
+
+  if (menus.detail) {
+    document.getElementById("message").innerText = menus.detail;
+    return;
+  }
+
   document.getElementById("lignes-menus").innerText = "";
   for (const menu of menus) {
     afficherLigneMenu(menu);
@@ -36,6 +42,10 @@ async function chargerMenus() {
 async function afficherChoixProduits() {
   const produits = await getProduits();
   const zone = document.getElementById("choix-produits");
+
+  if (produits.detail) {
+    return;
+  }
 
   for (const produit of produits) {
     if (produit.is_active) {

@@ -27,6 +27,12 @@ function afficherLigneProduit(produit) {
 
 async function chargerProduits() {
   const produits = await getProduits();
+
+  if (produits.detail) {
+    document.getElementById("message").innerText = produits.detail;
+    return;
+  }
+
   document.getElementById("lignes-produits").innerText = "";
   for (const produit of produits) {
     afficherLigneProduit(produit);

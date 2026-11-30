@@ -13,6 +13,12 @@ function afficherLigneFermeture(fermeture) {
 
 async function chargerFermetures() {
   const fermetures = await getFermetures();
+
+  if (fermetures.detail) {
+    document.getElementById("message").innerText = fermetures.detail;
+    return;
+  }
+
   document.getElementById("lignes-fermetures").innerText = "";
   for (const fermeture of fermetures) {
     afficherLigneFermeture(fermeture);
