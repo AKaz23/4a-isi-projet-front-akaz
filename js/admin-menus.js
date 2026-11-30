@@ -113,7 +113,13 @@ async function envoyerCreationMenu(evenement) {
   };
 
   const reponse = await creerMenu(menu);
-  document.getElementById("message").innerText = reponse.message + " (id " + reponse.id + ")";
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
+  document.getElementById("message").innerText = "Menu créé (id " + reponse.id + ")";
 
   document.getElementById("formulaire-creation-menu").reset();
   chargerMenus();
@@ -126,6 +132,12 @@ async function envoyerDesactivationMenu(menu) {
   }
 
   const reponse = await desactiverMenu(menu.id);
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
   document.getElementById("message").innerText = "Menu désactivé (id " + reponse.id + ")";
 
   chargerMenus();

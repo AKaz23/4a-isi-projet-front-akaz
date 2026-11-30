@@ -53,68 +53,78 @@ async function desactiverProduit(id) {
 }
 
 async function creerMenu(menu) {
-  const produits = [];
-  for (const choix of menu.products) {
-    for (const produit of produitsFictifs) {
-      if (produit.id === choix.product_id) {
-        produits.push({ product_id: produit.id, name: produit.name, quantity: choix.quantity });
+  if (!UTILISER_LE_BACK) {
+    const produits = [];
+    for (const choix of menu.products) {
+      for (const produit of produitsFictifs) {
+        if (produit.id === choix.product_id) {
+          produits.push({ product_id: produit.id, name: produit.name, quantity: choix.quantity });
+        }
       }
     }
+
+    const nouveauMenu = {
+      id: menusFictifs.length + 1,
+      name: menu.name,
+      description: menu.description,
+      price_cents: menu.price_cents,
+      is_active: true,
+      products: produits,
+      availability: menu.availability
+    };
+    menusFictifs.push(nouveauMenu);
+    return nouveauMenu;
   }
-
-  const nouveauMenu = {
-    id: menusFictifs.length + 1,
-    name: menu.name,
-    description: menu.description,
-    price_cents: menu.price_cents,
-    is_active: true,
-    products: produits,
-    availability: menu.availability
-  };
-  menusFictifs.push(nouveauMenu);
-
-  return {
-    id: nouveauMenu.id,
-    message: "Menu créé"
-  };
+  return await appelerApi("/admin/menus", {
+    method: "POST",
+    headers: enTetesConnecte(),
+    body: JSON.stringify(menu)
+  });
 }
 
 async function desactiverMenu(id) {
-  for (const menu of menusFictifs) {
-    if (menu.id === id) {
-      menu.is_active = false;
+  if (!UTILISER_LE_BACK) {
+    for (const menu of menusFictifs) {
+      if (menu.id === id) {
+        menu.is_active = false;
+        return { id: id, is_active: false };
+      }
     }
+    return { detail: "Menu introuvable" };
   }
-
-  return {
-    id: id,
-    is_active: false
-  };
+  return await appelerApi("/admin/menus/" + id, {
+    method: "DELETE",
+    headers: enTetesConnecte()
+  });
 }
 
 async function ajouterFermeture(date, raison) {
-  fermeturesFictives.push({
-    closed_date: date,
-    reason: raison
+  if (!UTILISER_LE_BACK) {
+    const fermeture = { closed_date: date, reason: raison };
+    fermeturesFictives.push(fermeture);
+    return fermeture;
+  }
+  return await appelerApi("/admin/closures", {
+    method: "POST",
+    headers: enTetesConnecte(),
+    body: JSON.stringify({ closed_date: date, reason: raison })
   });
-
-  return {
-    closed_date: date,
-    message: "Jour de fermeture ajouté"
-  };
 }
 
 async function supprimerFermeture(date) {
-  for (let i = 0; i < fermeturesFictives.length; i++) {
-    if (fermeturesFictives[i].closed_date === date) {
-      fermeturesFictives.splice(i, 1);
+  if (!UTILISER_LE_BACK) {
+    for (let i = 0; i < fermeturesFictives.length; i++) {
+      if (fermeturesFictives[i].closed_date === date) {
+        fermeturesFictives.splice(i, 1);
+        return { closed_date: date, deleted: true };
+      }
     }
+    return { detail: "Jour de fermeture introuvable" };
   }
-
-  return {
-    closed_date: date,
-    message: "Jour de fermeture supprimé"
-  };
+  return await appelerApi("/admin/closures/" + date, {
+    method: "DELETE",
+    headers: enTetesConnecte()
+  });
 }
 
 const utilisateursFictifs = [

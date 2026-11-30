@@ -32,7 +32,13 @@ async function envoyerAjoutFermeture(evenement) {
   const raison = document.getElementById("raison-fermeture").value;
 
   const reponse = await ajouterFermeture(date, raison);
-  document.getElementById("message").innerText = reponse.message + " (" + formaterDate(reponse.closed_date) + ")";
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
+  document.getElementById("message").innerText = "Jour de fermeture ajouté (" + formaterDate(reponse.closed_date) + ")";
 
   document.getElementById("formulaire-ajout-fermeture").reset();
   chargerFermetures();
@@ -40,7 +46,13 @@ async function envoyerAjoutFermeture(evenement) {
 
 async function envoyerSuppressionFermeture(date) {
   const reponse = await supprimerFermeture(date);
-  document.getElementById("message").innerText = reponse.message + " (" + formaterDate(reponse.closed_date) + ")";
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
+  document.getElementById("message").innerText = "Jour de fermeture supprimé (" + formaterDate(reponse.closed_date) + ")";
 
   chargerFermetures();
 }
