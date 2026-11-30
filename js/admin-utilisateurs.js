@@ -40,6 +40,17 @@ function afficherLigneUtilisateur(utilisateur, nonHonorees) {
 async function chargerUtilisateurs() {
   const utilisateurs = await getUtilisateurs();
   const reservations = await getToutesLesReservations();
+
+  if (utilisateurs.detail) {
+    document.getElementById("message").innerText = utilisateurs.detail;
+    return;
+  }
+
+  if (reservations.detail) {
+    document.getElementById("message").innerText = reservations.detail;
+    return;
+  }
+
   document.getElementById("lignes-utilisateurs").innerText = "";
   for (const utilisateur of utilisateurs) {
     afficherLigneUtilisateur(utilisateur, compterNonHonorees(utilisateur, reservations));
@@ -53,6 +64,12 @@ async function envoyerBlocageUtilisateur(utilisateur) {
   }
 
   const reponse = await bloquerUtilisateur(utilisateur.id);
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
   document.getElementById("message").innerText = "Utilisateur bloqué (id " + reponse.id + ")";
 
   chargerUtilisateurs();
@@ -60,6 +77,12 @@ async function envoyerBlocageUtilisateur(utilisateur) {
 
 async function envoyerDeblocageUtilisateur(utilisateur) {
   const reponse = await debloquerUtilisateur(utilisateur.id);
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
   document.getElementById("message").innerText = "Utilisateur débloqué (id " + reponse.id + ")";
 
   chargerUtilisateurs();

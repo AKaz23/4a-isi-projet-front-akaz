@@ -135,33 +135,46 @@ const utilisateursFictifs = [
 ];
 
 async function getUtilisateurs() {
-  return utilisateursFictifs;
+  if (!UTILISER_LE_BACK) {
+    return utilisateursFictifs;
+  }
+  return await appelerApi("/admin/users", {
+    headers: enTetesConnecte()
+  });
 }
 
 async function bloquerUtilisateur(id) {
-  for (const utilisateur of utilisateursFictifs) {
-    if (utilisateur.id === id) {
-      utilisateur.is_blocked = true;
+  if (!UTILISER_LE_BACK) {
+    for (const utilisateur of utilisateursFictifs) {
+      if (utilisateur.id === id) {
+        utilisateur.is_blocked = true;
+        return utilisateur;
+      }
     }
+    return { detail: "Utilisateur introuvable" };
   }
-
-  return {
-    id: id,
-    is_blocked: true
-  };
+  return await appelerApi("/admin/users/" + id + "/block", {
+    method: "PATCH",
+    headers: enTetesConnecte(),
+    body: JSON.stringify({ is_blocked: true })
+  });
 }
 
 async function debloquerUtilisateur(id) {
-  for (const utilisateur of utilisateursFictifs) {
-    if (utilisateur.id === id) {
-      utilisateur.is_blocked = false;
+  if (!UTILISER_LE_BACK) {
+    for (const utilisateur of utilisateursFictifs) {
+      if (utilisateur.id === id) {
+        utilisateur.is_blocked = false;
+        return utilisateur;
+      }
     }
+    return { detail: "Utilisateur introuvable" };
   }
-
-  return {
-    id: id,
-    is_blocked: false
-  };
+  return await appelerApi("/admin/users/" + id + "/block", {
+    method: "PATCH",
+    headers: enTetesConnecte(),
+    body: JSON.stringify({ is_blocked: false })
+  });
 }
 
 const reservationsAdminFictives = [
