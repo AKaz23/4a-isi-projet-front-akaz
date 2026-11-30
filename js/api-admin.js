@@ -1,45 +1,55 @@
 async function creerProduit(produit) {
-  const nouveauProduit = {
-    id: produitsFictifs.length + 1,
-    name: produit.name,
-    description: produit.description,
-    price_cents: produit.price_cents,
-    stock_quantity: produit.stock_quantity,
-    is_available: true,
-    is_active: true
-  };
-  produitsFictifs.push(nouveauProduit);
-
-  return {
-    id: nouveauProduit.id,
-    message: "Produit créé"
-  };
+  if (!UTILISER_LE_BACK) {
+    const nouveauProduit = {
+      id: produitsFictifs.length + 1,
+      name: produit.name,
+      description: produit.description,
+      price_cents: produit.price_cents,
+      stock_quantity: produit.stock_quantity,
+      is_available: true,
+      is_active: true
+    };
+    produitsFictifs.push(nouveauProduit);
+    return nouveauProduit;
+  }
+  return await appelerApi("/admin/products", {
+    method: "POST",
+    headers: enTetesConnecte(),
+    body: JSON.stringify(produit)
+  });
 }
 
 async function modifierProduit(id, modifications) {
-  for (const produit of produitsFictifs) {
-    if (produit.id === id) {
-      Object.assign(produit, modifications);
+  if (!UTILISER_LE_BACK) {
+    for (const produit of produitsFictifs) {
+      if (produit.id === id) {
+        Object.assign(produit, modifications);
+        return produit;
+      }
     }
+    return { detail: "Produit introuvable" };
   }
-
-  return {
-    id: id,
-    message: "Produit modifié"
-  };
+  return await appelerApi("/admin/products/" + id, {
+    method: "PATCH",
+    headers: enTetesConnecte(),
+    body: JSON.stringify(modifications)
+  });
 }
 
 async function desactiverProduit(id) {
-  for (const produit of produitsFictifs) {
-    if (produit.id === id) {
-      produit.is_active = false;
+  if (!UTILISER_LE_BACK) {
+    for (const produit of produitsFictifs) {
+      if (produit.id === id) {
+        produit.is_active = false;
+        return { id: id, is_active: false };
+      }
     }
+    return { detail: "Produit introuvable" };
   }
-
-  return {
-    id: id,
-    is_active: false
-  };
+  return await appelerApi("/admin/products/" + id, {
+    method: "DELETE",
+    headers: enTetesConnecte()
+  });
 }
 
 async function creerMenu(menu) {

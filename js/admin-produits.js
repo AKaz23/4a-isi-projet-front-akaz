@@ -52,7 +52,13 @@ async function envoyerCreationProduit(evenement) {
   };
 
   const reponse = await creerProduit(produit);
-  document.getElementById("message").innerText = reponse.message + " (id " + reponse.id + ")";
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
+  document.getElementById("message").innerText = "Produit créé (id " + reponse.id + ")";
 
   document.getElementById("formulaire-creation-produit").reset();
   chargerProduits();
@@ -84,7 +90,13 @@ async function envoyerModificationProduit(evenement) {
   };
 
   const reponse = await modifierProduit(idProduitModifie, modifications);
-  document.getElementById("message").innerText = reponse.message + " (id " + reponse.id + ")";
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
+  document.getElementById("message").innerText = "Produit modifié (id " + reponse.id + ")";
 
   document.getElementById("zone-modification").hidden = true;
   chargerProduits();
@@ -97,6 +109,12 @@ async function envoyerDesactivationProduit(produit) {
   }
 
   const reponse = await desactiverProduit(produit.id);
+
+  if (reponse.detail) {
+    document.getElementById("message").innerText = reponse.detail;
+    return;
+  }
+
   document.getElementById("message").innerText = "Produit désactivé (id " + reponse.id + ")";
 
   chargerProduits();
